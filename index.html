@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Pari ❤️</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+text-align:center;
+background:linear-gradient(#ffd6e7,#ffffff);
+overflow:hidden;
+}
+
+h1{
+color:#ff2e63;
+margin-top:60px;
+font-size:42px;
+}
+
+.cake{
+font-size:80px;
+margin-top:10px;
+}
+
+.envelope{
+width:200px;
+height:130px;
+background:#ff6b81;
+margin:40px auto;
+position:relative;
+cursor:pointer;
+border-radius:10px;
+box-shadow:0 10px 25px rgba(0,0,0,0.25);
+transition:transform 0.3s;
+}
+
+.envelope:hover{
+transform:scale(1.08);
+}
+
+.envelope:before{
+content:'';
+position:absolute;
+top:0;
+left:0;
+border-left:100px solid transparent;
+border-right:100px solid transparent;
+border-top:70px solid #ff4757;
+}
+
+.envelope-text{
+position:absolute;
+bottom:15px;
+width:100%;
+color:white;
+font-weight:bold;
+}
+
+#videoBox{
+display:none;
+margin-top:20px;
+}
+
+iframe{
+border-radius:15px;
+box-shadow:0 10px 30px rgba(0,0,0,0.3);
+}
+
+/* floating hearts */
+
+.heart{
+position:absolute;
+color:#ff4d6d;
+font-size:20px;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh);}
+100%{transform:translateY(-10vh);}
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>Happy Birthday Pari ❤️</h1>
+
+<div class="cake">🎂</div>
+
+<div class="envelope" onclick="openEnvelope()">
+<div class="envelope-text">Click Here</div>
+</div>
+
+<div id="videoBox">
+
+<iframe
+width="320"
+height="560"
+src="https://drive.google.com/file/d/124QWdQhckXh98jeg62JhS5DVHgHQSyzr/preview"
+allow="autoplay">
+</iframe>
+
+</div>
+
+<script>
+
+function openEnvelope(){
+document.getElementById("videoBox").style.display="block";
+createConfetti();
+}
+
+/* floating hearts */
+
+for(let i=0;i<25;i++){
+let heart=document.createElement("div");
+heart.innerHTML="❤️";
+heart.className="heart";
+heart.style.left=Math.random()*100+"%";
+heart.style.animationDuration=(4+Math.random()*4)+"s";
+document.body.appendChild(heart);
+}
+
+/* confetti */
+
+function createConfetti(){
+for(let i=0;i<40;i++){
+let conf=document.createElement("div");
+conf.innerHTML="🎉";
+conf.style.position="absolute";
+conf.style.left=Math.random()*100+"%";
+conf.style.top="50%";
+conf.style.fontSize="20px";
+conf.style.animation="float 3s linear";
+document.body.appendChild(conf);
+}
+}
+
+</script>
+
+</body>
+</html>
